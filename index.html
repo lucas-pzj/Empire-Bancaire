@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empire Bancaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1712;--card:#15241b;--card2:#1b2e22;--line:#27412f;--gold:#d8b45a;--txt:#edf3ee;--mut:#97ad9f;--red:#e5655b;--green:#4cc56a;--blue:#6ab0e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:12px 12px 96px}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+h3{font-size:19px;margin-bottom:4px;color:var(--gold)}
+header{background:linear-gradient(135deg,#1d3526,#122019);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+header .name{font-family:'DM Serif Display',serif;font-size:22px}
+header .sub{color:var(--mut);font-size:13px}
+header .cash{font-size:28px;font-weight:700;color:var(--gold);margin-top:6px}
+header .cash.neg{color:var(--red)}
+header .nw{font-size:13px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.stat{font-size:12px;color:var(--mut)}
+.stat .row{display:flex;justify-content:space-between}
+.stat b{color:var(--txt)}
+.bar{height:6px;background:#0a120d;border-radius:4px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;border-radius:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:20px;font:600 13px Inter,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#16200f;border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card p{margin-top:4px}
+.muted{color:var(--mut);font-size:13px}
+.warn{color:var(--red);font-size:13px}
+.good{color:var(--green)}
+.act{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit}
+.act b{display:block;font-weight:600}
+.act small{color:var(--mut);font-size:12.5px}
+.act:active{transform:scale(.99)}
+.act:disabled{opacity:.4;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px}
+.grid2 span{color:var(--mut)}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(13,23,18,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto}
+.ap{color:var(--gold);font-size:20px;letter-spacing:2px}
+.ap span{font-size:12px;color:var(--mut);letter-spacing:0;margin-left:4px}
+.next{background:var(--gold);color:#16200f;border:0;border-radius:12px;padding:12px 16px;font:700 15px Inter,sans-serif;cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:10px}
+#modal.hidden{display:none}
+.box{background:var(--card);border:1px solid var(--gold);border-radius:18px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;padding:18px 16px}
+.box h2{color:var(--gold);font-size:23px;margin-bottom:8px}
+.mtext{margin-bottom:14px}
+.mtext p{margin-bottom:6px}
+.choices button{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:11px 12px;border-radius:12px;margin-bottom:8px;font:600 14.5px Inter,sans-serif;cursor:pointer}
+.choices button small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.choices button:disabled{opacity:.4}
+.choices button:first-child{border-color:var(--gold)}
+input[type=text]{width:100%;background:#0a120d;border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit;margin:6px 0}
+.stock{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.stock:first-of-type{border-top:0}
+.stock .nm{flex:1;min-width:0}
+.stock .nm b{display:block}
+.stock .nm small{color:var(--mut);font-size:12px}
+.stock .px{text-align:right;font-size:13px;min-width:78px}
+.btns{display:flex;gap:4px}
+.mini{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 8px;font:600 12px Inter,sans-serif;cursor:pointer}
+.mini:disabled{opacity:.35}
+.up{color:var(--green)}.down{color:var(--red)}
+.grade{display:inline-block;width:26px;text-align:center;border-radius:6px;font-weight:700;color:#111}
+.gA{background:#4cc56a}.gB{background:#b6d65a}.gC{background:#e8b04a}.gD{background:#e5655b}
+.log{font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+.log span{color:var(--gold);font-size:11px;margin-right:6px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#27412f;color:var(--txt);padding:10px 14px;border-radius:12px;font-size:13.5px;max-width:92%;opacity:0;transition:opacity .25s;pointer-events:none;z-index:15;border:1px solid var(--gold)}
+#toast.on{opacity:1}
+.origin{display:block;width:100%;text-align:left;background:var(--card2);border:2px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;font:inherit}
+.origin.on{border-color:var(--gold)}
+.origin small{color:var(--mut);display:block}
+.big{width:100%;margin-top:8px}
+.title{font-size:38px;color:var(--gold);text-align:center;margin:18px 0 2px}
+.tag{text-align:center;color:var(--mut);margin-bottom:16px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#0a120d;border:1px solid var(--line);color:var(--mut);margin-left:4px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:12px 14px;font-family:'DM Serif Display',Georgia,serif;font-size:18px;color:var(--gold);display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:'▾';color:var(--mut);font-size:16px;transition:transform .2s}
+details.sec[open]>summary::after{transform:rotate(180deg)}
+.secb{padding:0 12px 10px}
+.secb .act{background:var(--card2)}
+.stock{cursor:default}
+.stock[onclick]{cursor:pointer}
+.mini.sel{background:var(--gold);color:#16200f;border-color:var(--gold)}
+#toast hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.box h2 .pill{font-family:Inter,sans-serif;vertical-align:middle}
+.big2{font-size:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="hidden"></div>
+<div id="toast"></div>
+<script>window.addEventListener("error",e=>{try{const t=document.getElementById("toast");t.innerHTML="⚠️ Erreur : "+(e.message||"")+" ("+((e.filename||"").split("/").pop())+":"+e.lineno+")";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),8000)}catch(x){}});</script>
+<script src="v34/data.js"></script>
+<script src="v34/core.js"></script>
+<script src="v34/saves.js"></script>
+<script src="v34/market.js"></script>
+<script src="v34/bourse2.js"></script>
+<script src="v34/bank.js"></script>
+<script src="v34/bank2.js"></script>
+<script src="v34/intl.js"></script>
+<script src="v34/dyn.js"></script>
+<script src="v34/hist.js"></script>
+<script src="v34/ident.js"></script>
+<script src="v34/names.js"></script>
+<script src="v34/ppl.js"></script>
+<script src="v34/subs.js"></script>
+<script src="v34/group.js"></script>
+<script src="v34/acq.js"></script>
+<script src="v34/ceo.js"></script>
+<script src="v34/edu.js"></script>
+<script src="v34/world.js"></script>
+<script src="v34/eras.js"></script>
+<script src="v34/life.js"></script>
+<script src="v34/career.js"></script>
+<script src="v34/events.js"></script>
+<script src="v34/extra.js"></script>
+<script src="v34/philanthropy.js"></script>
+<script src="v34/holding.js"></script>
+<script src="v34/startup.js"></script>
+<script src="v34/reverse.js"></script>
+<script src="v34/crime.js"></script>
+<script src="v34/crime2.js"></script>
+<script src="v34/crime3.js"></script>
+<script src="v34/banks.js"></script>
+<script src="v34/holdco.js"></script>
+<script src="v34/ceo2.js"></script>
+<script src="v34/realty.js"></script>
+<script src="v34/board.js"></script>
+<script src="v34/events2.js"></script>
+<script src="v34/story.js"></script>
+<script src="v34/scenarios.js"></script>
+<script src="v34/main.js"></script>
+<script src="v34/unlock.js"></script>
+<script src="v34/ui.js"></script>
+</body>
+</html>
