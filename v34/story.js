@@ -365,7 +365,7 @@ function castSection(){const T=ST();const met=Object.keys(CAST).filter(k=>{const
  if(!met.length&&!act.length&&!T.hist.length)return '';
  return sec('v_cast','🎭 Ton entourage & tes histoires',()=>{let h='';
   act.forEach(a=>{const D=ARCS[a.k];h+=`<div class="log">📖 <b>${D.e} ${D.n}</b> · épisode ${Math.min(4,a.st+1)}/4 bientôt</div>`});
-  h+=met.map(k=>{const c=cS(k),D=CAST[k],m=(c.mem||[])[0];return `<div class="stock"><div class="nm"><b>${D.e} ${esc(c.n)} ${relE(c.rel??50)}</b><small>${D.r}${m?` · ${m.y} : ${esc(m.t)}`:''}</small></div></div>`}).join('');
+  h+=met.map(k=>{const c=cS(k),D=CAST[k],m=(c.mem||[])[0];return `<div class="stock">${faceP(c,44)}<div class="nm"><b>${D.e} ${esc(c.n)} ${relE(c.rel??50)}</b><small>${D.r}${m?` · ${m.y} : ${esc(m.t)}`:''}</small></div></div>`}).join('');
   if(T.hist.length)h+='<p class="muted" style="margin-top:8px">📚 Tes histoires passées</p>'+T.hist.slice(0,8).map(x=>`<div class="log">${x.good?'✅':'❌'} ${ARCS[x.k].e} ${ARCS[x.k].n} (${x.y}) : ${esc(x.res)}</div>`).join('');
   return h})}
 const _vpStory=viePanel;viePanel=function(){return _vpStory()+castSection()};

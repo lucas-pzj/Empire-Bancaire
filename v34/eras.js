@@ -64,5 +64,5 @@ function eraFrise(){if(!S.eraLog||!S.eraLog.length)return '';const arr=S.eraLog.
 (function(){if(typeof document==='undefined')return;const st=document.createElement('style');st.textContent=`
 .frise{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.frise::-webkit-scrollbar{display:none}
 .fri{flex:0 0 auto;min-width:68px;text-align:center;background:var(--card2,rgba(0,0,0,.15));border:1px solid var(--line);border-radius:10px;padding:6px 4px}
-.fri.on{border-color:var(--gold);background:rgba(216,180,90,.12)}
-.fri .fy{font:700 11px Inter,sans-serif;color:var(--mut)}.fri .fic{font-size:20px;margin:1px 0}.fri .fn{font-size:10px;color:var(--mut);line-height:1.1}`;document.head.appendChild(st)})();
+.fri.on{border-color:var(--or);background:var(--card2)}
+.fri .fy{font:700 11px Barlow,sans-serif;color:var(--mut)}.fri .fic{font-size:20px;margin:1px 0}.fri .fn{font-size:10px;color:var(--mut);line-height:1.1}`;document.head.appendChild(st)})();

@@ -112,7 +112,7 @@ function brdMeetModal(b){const B=brdOf(b),d=curDate(),q=`${d.getUTCFullYear()}-$
   {l:'✂️ Baisser ton salaire de 30 %',sub:b.pdgSal>0?'+6 de confiance':'Ton salaire est déjà à zéro',dis:!(b.pdgSal>0),f:()=>{set();b.pdgSal=Math.round(b.pdgSal*0.7);B.conf=clamp(B.conf+6);return 'Le conseil salue ton sens du sacrifice. Confiance +6.'}},
   {l:'Retour'}]}}
 // ---- Affichage ----
-function brdBar(c){const col=c<20?'#e5655b':c<50?'#e8b04a':'#4cc56a';return `<div class="bar" style="position:relative;margin:8px 0"><i style="width:${clamp(c)}%;background:${col}"></i>${[10,20,35,50].map(x=>`<span style="position:absolute;left:${x}%;top:-2px;bottom:-2px;width:2px;background:#edf3ee;opacity:.5"></span>`).join('')}</div>`}
+function brdBar(c){const col=c<20?'var(--red)':c<50?'#f0a22e':'var(--green)';return `<div class="bar" style="position:relative;margin:8px 0"><i style="width:${clamp(c)}%;background:${col}"></i>${[10,20,35,50].map(x=>`<span style="position:absolute;left:${x}%;top:-2px;bottom:-2px;width:2px;background:#edf3ee;opacity:.5"></span>`).join('')}</div>`}
 function boardSection(){const b=S.bank;if(!b||b.ceo)return '';const B=brdOf(b);if(!B.obj&&!brdTut(b))setBoardObj(b);const lv=brdTut(b)?4:brdLvl(B.conf),LV=BRD_LV[lv];
  return sec('b_board',`🏛️ Conseil d’administration · ${brdTut(b)?'🔒 tutelle':`${LV[0]} ${Math.round(B.conf)}/100`}`,()=>{let h='';
   if(brdTut(b))h+=`<div class="log down">🔒 <b>Sous tutelle</b> jusqu’en ${brdWhen(B.tut.until)} : l’administrateur provisoire pilote la banque. Pas de décisions, pas de salaire, pas de dividendes.</div>`;

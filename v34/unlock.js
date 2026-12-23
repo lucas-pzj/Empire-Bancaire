@@ -140,20 +140,20 @@ sec=function(id,title,fn,defOpen){if(!S||!S.unl)return _secUnl(id,title,fn,defOp
 // ---- Accueil : carte de progression ----
 function unlCard(){const U=S&&S.unl;if(!U)return '';const r=U.r||1,G=unlGoals();
  const locked=Object.keys(UNL_SEC).filter(id=>U.s[id]==null&&(UNL_SEC[id][0]!=='bank'||S.bank)).length;const p=r<5?unlProg(G,r+1):1;
- return `<div class="card unlc"><div class="unlh"><b>🧭 Palier ${r}/5 · ${UNL_N[r]}</b>${U.all?'<span class="pill">Tout affiché</span>':locked?`<span class="muted">🔒 ${locked} rubrique${locked>1?'s':''}</span>`:''}</div><div class="bar"><i style="width:${Math.round(p*100)}%;background:var(--gold)"></i></div><p class="muted" style="margin-top:5px">${r<5?`Prochain palier <b>${UNL_N[r+1]}</b> : ${G[r+1].d}.`:'Palier maximum : tout le jeu est ouvert. 👑'}</p></div>`}
+ return `<div class="card unlc"><div class="unlh"><b>🧭 Palier ${r}/5 · ${UNL_N[r]}</b>${U.all?'<span class="pill">Tout affiché</span>':locked?`<span class="muted">🔒 ${locked} rubrique${locked>1?'s':''}</span>`:''}</div><div class="bar"><i style="width:${Math.round(p*100)}%;background:var(--or)"></i></div><p class="muted" style="margin-top:5px">${r<5?`Prochain palier <b>${UNL_N[r+1]}</b> : ${G[r+1].d}.`:'Palier maximum : tout le jeu est ouvert. 👑'}</p></div>`}
 function unlToggleAll(){const U=ensureUnl();if(!U)return;U.all=U.all?0:1;toast(U.all?'🗂️ Tous les menus sont affichés':'🧹 Menus simplifiés : les rubriques s’ouvrent au fil de ta carrière');save();render()}
 // ---- Fenêtres : palier atteint, présentation pour les parties en cours ----
 function unlRangModal(r,ids){const G=unlGoals(),U=S.unl,by={};ids.forEach(id=>{const t=UNL_SEC[id][0];(by[t]=by[t]||[]).push(id)});
  const rows=Object.entries(by).map(([t,L])=>{const[e,n]=UNL_TABS[t];const isNew=(t==='empire'||t==='gris')&&unlTabIds(t).every(id=>U.s[id]==null||L.includes(id));
   return `<div class="stock"><div class="nm"><b>${e} ${n}${isNew?' <span class="pill pnew">Nouvel espace</span>':''}${t==='gris'?' <small class="muted">(dans Plus)</small>':''}</b><small>${L.map(id=>UNL_SEC[id][2]).join(' · ')}</small></div></div>`}).join('');
- return {title:`🎉 Bienvenue au palier « ${UNL_N[r]} » (${r}/5)`,rt:'Progression',text:`<p>${UNL_MSG[r]||''}</p>${rows?`<p class="muted" style="margin-top:8px">Ce qui s’ouvre :</p>${rows}`:''}<p class="muted" style="margin-top:8px">${r<5?`Prochain palier « ${UNL_N[r+1]} » : ${G[r+1].d}.`:'Palier maximum : tout le jeu est à toi. 👑'}</p>`,choices:[{l:'C’est parti 🔥'}]}}
+ return {title:`🎉 Bienvenue au palier «\u00a0${UNL_N[r]}\u00a0» (${r}/5)`,rt:'Progression',text:`<p>${UNL_MSG[r]||''}</p>${rows?`<p class="muted" style="margin-top:8px">Ce qui s’ouvre :</p>${rows}`:''}<p class="muted" style="margin-top:8px">${r<5?`Prochain palier « ${UNL_N[r+1]} » : ${G[r+1].d}.`:'Palier maximum : tout le jeu est à toi. 👑'}</p>`,choices:[{l:'C’est parti 🔥'}]}}
 function unlIntroModal(){const r=S.unl.r||1;return {title:'🧹 Bienvenue dans les menus simplifiés',rt:'Nouveauté',text:`<p>Les rubriques s’ouvrent maintenant <b>au fil de ta carrière</b>, en 5 paliers : de Petit nouveau à Magnat.</p><p>Tout ce que tu utilises déjà reste affiché. Tu es au palier <b>${UNL_N[r]}</b> (${r}/5).</p><p class="muted">Envie de tout voir quand même ? Plus → 🗂️ Tout afficher.</p>`,choices:[{l:'👍 Garder les menus simplifiés'},{l:'🗂️ Tout afficher',f:()=>{S.unl.all=1;save();render();return null}}]}}
 function unlAfterRender(){setTimeout(()=>{const U=S&&S.unl;if(!U||S.over||S._sim||queue.length)return;
  if(U.intro===0){U.intro=1;save();openModal(unlIntroModal());return}
  if(U.pend){const r=U.pend,q=U.q||[];U.pend=0;U.q=[];save();openModal(unlRangModal(r,q))}},60)}
 // ---- Styles ----
 (function(){const st=document.createElement('style');st.textContent=`
-.pill.pnew{background:var(--red);border-color:var(--red);color:#fff}
+.pill.pnew{background:#c42a38;border-color:#c42a38;color:#fff}
 .unlc .unlh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .bnav button{position:relative}.ndot{position:absolute;top:2px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--red)}
 .subtabs button{position:relative}.sdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:middle}

@@ -17,7 +17,7 @@ function personModal(id){const p=personById(id);if(!p)return null;const k=person
  if(k==='sib'){ch.push({l:'🤝 Lui prêter de l’argent',sub:'5 000 €',dis:S.cash<5000,f:()=>{S.cash-=5000;p.rel=clamp(p.rel+12);if(Math.random()<0.5){S.pend.push({w:S.week+RI(10,30),f:'repay',d:{n:p.n,a:5000}})}return `${p.n} te promet de te rembourser.`}})}
  if(k==='friend'){ch.push({l:'🍻 Sortir faire la fête',sub:'⏱️ 4 h · 300 €',f:()=>{if(!spend())return 'Pas assez de temps ce mois-ci (ou déjà fait 3 fois).';S.cash-=300;p.rel=clamp(p.rel+10);S.addict.alcool+=2;mod({happy:4,health:-1});if(p.type==='Héritier'&&Math.random()<0.2){giveTip();return `Soirée folle avec ${p.n}, qui te glisse un tuyau boursier entre deux verres.`}return `Soirée mémorable avec ${p.n}.`}});
   ch.push({l:'💔 Se brouiller',f:()=>{S.friends=S.friends.filter(x=>x!==p);mod({happy:-3});return `Tu coupes les ponts avec ${p.n}.`}})}
- ch.push({l:'Fermer'});return {title:`${esc(p.n)}`,rt:p.n,text:head,choices:ch}}
+ ch.push({l:'Fermer'});return {title:`${esc(p.n)}`,face:faceP(p,50,k!=='friend'),rt:p.n,text:head,choices:ch}}
 function openPerson(id){if(!queue.length){CUR='person';openModal(personModal(id))}}
 function newFriend(){if(S.friends.length>=6)return null;const [type,d]=pick(FRIEND_TYPES);const f={id:uid(),n:`${Math.random()<0.5?pick(MALE):pick(FEMALE)}`,type,d,rel:45,bornW:S.week-RI(22,45)*52};S.friends.push(f);return f}
 
@@ -99,7 +99,7 @@ function buyAsset(k){const a=assetDef(k);if(S.cash<a.p){toast('Pas assez d’arg
 function sellAsset(i){const x=S.assets[i];if(!x)return;const a=assetDef(x.k),p=x.v*0.95;S.cash+=p;S.assets.splice(i,1);addLog(`Vente : ${a.l} (${fmt(p)}).`);toast(`${a.l} vendu ${fmt(p)}`);save();render()}
 
 // ---- Panneau Vie ----
-function pRow(p,extra){const a=p.bornW!=null?ageOf(p.bornW):null;return `<div class="stock" onclick="openPerson('${p.id}')"><div class="nm"><b>${esc(p.n)}${p.alive===false?' †':''}</b><small>${extra}${a!=null?` · ${a} ans`:''}</small></div><div class="px">❤️ ${Math.round(p.rel)}</div></div>`}
+function pRow(p,extra){const a=p.bornW!=null?ageOf(p.bornW):null;return `<div class="stock" onclick="openPerson('${p.id}')">${faceP(p,44,personKind(p)!=='friend')}<div class="nm"><b>${esc(p.n)}${p.alive===false?' †':''}</b><small>${extra}${a!=null?` · ${a} ans`:''}</small></div><div class="px">❤️ ${Math.round(p.rel)}</div></div>`}
 function viePanel(){let h='';const A=S.addict;
  h+=sec('v_act','🏃 Activités',()=>abtn('sport','🏃 Sport','+santé, −stress')+abtn('soiree','🍾 Soirée','+bonheur, rencontres… attention à l’alcool')+abtn('jetset','🥂 Soirée jet-set à Monaco','20 000 € · réseau, rencontres de rêve')+abtn('vacances','🏝️ Vacances','Gros −stress')+abtn('psy','🛋️ Psy','−stress · 300 €'),true);
  h+=sec('v_sante',`🩺 Santé · espérance de vie ≈ ${lifeExp()} ans`,()=>{let t=`<div class="grid2"><div><span>Santé</span><br><b>${Math.round(S.health)}/100</b></div><div><span>Apparence</span><br><b>${Math.round(S.looks)}/100</b></div></div>`;

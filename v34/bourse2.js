@@ -46,7 +46,7 @@ function registerBourse2Acts(){Object.assign(ACT,{insider(){const r=insiderAct()
 function bourse2Section(){const hasOpt=(S.options||[]).length,corp=Object.keys(S.corp||{}).filter(k=>S.corp[k].pct>0);
  return sec('b_adv','🎓 Bourse avancée',()=>{let t=`<p class="muted">Outils de pro : options, ventes à découvert, OPA et infos d’initié. Touche une action pour en acheter des options ou lancer une OPA.</p>`;
   t+=abtn('insider','🤫 Obtenir une info d’initié','200 k€ · coup quasi sûr… mais c’est illégal (l’AMF surveille)');
-  if(S.insider&&!S.insider.done)t+=`<div class="card" style="border-color:var(--gold)"><b>🤫 Tuyau en cours</b><br><small>${MK[S.insider.tk].n} va ${S.insider.dir==='up'?'monter 📈':'baisser 📉'} — mise avant l’échéance (achat classique, CFD ou option).</small></div>`;
+  if(S.insider&&!S.insider.done)t+=`<div class="card" style="border-color:var(--or)"><b>🤫 Tuyau en cours</b><br><small>${MK[S.insider.tk].n} va ${S.insider.dir==='up'?'monter 📈':'baisser 📉'} — mise avant l’échéance (achat classique, CFD ou option).</small></div>`;
   if(hasOpt){t+=`<p style="margin-top:6px"><b>🎲 Tes options (${hasOpt})</b></p>`+S.options.map(o=>`<div class="stock"><div class="nm"><b>${o.dir==='call'?'📈 Call':'📉 Put'} ${esc(MK[o.tk].n)}</b><small>mise ${fmt(o.amt)} · échéance dans ${Math.max(0,o.exp-S.week)} mois</small></div></div>`).join('')}
   if(corp.length){t+=`<p style="margin-top:6px"><b>🎯 Tes OPA (${corp.length})</b></p>`+corp.map(tk=>`<div class="stock" onclick="if(!queue.length)openModal(corpSellModal('${tk}'))"><div class="nm"><b>${esc(MK[tk].n)}</b><small>${pc(S.corp[tk].pct,0)}${S.corp[tk].pct>=0.5?' · contrôlée':''}</small></div><div class="px">${fmt(Math.round(capOf(tk)*S.corp[tk].pct))}</div></div>`).join('')}
   return t},true)}

@@ -30,7 +30,7 @@ function defaultChars(){return {mentor:{n:'Bernard Lefort',rel:40,met:false,aliv
 function mkStock(d){return {tk:d.tk,p:d.p,prev:d.p,hist:[d.p]}}
 function blankState(name,origin){return {v:3,name:name||'Toi',origin,age:22,week:0,gen:1,y0:2026,cash:0,health:85,happy:60,stress:20,rep:40,skill:10,perf:50,heat:0,looks:RI(35,75),
  job:null,best:null,loansBook:[],port:{},cost:{},cfd:[],assets:[],partner:null,married:false,kids:[],bank:null,hours:200,uses:{},log:[],
- prison:0,prisonTotal:0,tip:null,offshore:false,chomage:0,chomageAmt:0,tab:'work',over:false,ending:null,negQ:0,
+ prison:0,prisonTotal:0,tip:null,offshore:false,chomage:0,chomageAmt:0,tab:'home',over:false,ending:null,negQ:0,
  market:{regime:'normal',lastIdx:0,dump:false,stocks:MKT.map(mkStock)}}}
 function ensure(o){if(!o)return o;
  if(o.week==null){const q=((o.year||2026)-2026)*4+(o.q||0);o.week=Math.round(q*13.04);o.prison=(o.prison||0)*13;o.prisonTotal=(o.prisonTotal||0)*13;o.chomage=(o.chomage||0)*13;o.chomageAmt=(o.chomageAmt||0)/13;o.negQ=0;o.qCash0=o.cash;
@@ -73,7 +73,7 @@ async function initCloud(){const to=setTimeout(()=>{if(cloudState==='loading'){c
  updCloudBadge()}
 function cloudTxt(){return {loading:'⏳ Connexion à la sauvegarde…',on:'☁️ Partie sauvegardée en ligne',off:'⚠️ Sauvegarde en ligne indisponible ici (seulement dans ce navigateur)',err:'⚠️ Échec de la sauvegarde en ligne'}[cloudState]}
 function updCloudBadge(){const e=document.getElementById('cloudb');if(e)e.textContent=cloudTxt()}
-function exportCode(){const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const ta=`<textarea id="codeout" readonly style="width:100%;height:120px;background:#0a120d;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px">${c}</textarea>`;
+function exportCode(){const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const ta=`<textarea id="codeout" readonly style="width:100%;height:120px;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px">${c}</textarea>`;
  openModal({title:'💾 Code de sauvegarde',text:`<p>Garde ce code dans tes notes : tu pourras le recoller pour récupérer ta partie.</p>${ta}`,choices:[{l:'📋 Copier',f:()=>{try{navigator.clipboard.writeText(c).then(()=>toast('Code copié !'),()=>toast('Sélectionne et copie le code à la main'))}catch(e){}return {title:'💾 Code de sauvegarde',text:`<p>Code copié (sinon, sélectionne-le à la main).</p>${ta}`,choices:[{l:'Fermer'}]}}},{l:'Fermer'}]})}
 function importCode(){const v=(document.getElementById('codein')||{}).value||'';try{const o=JSON.parse(decodeURIComponent(escape(atob(v.trim()))));if(!o||!o.market||!o.name)throw 0;S=ensure(o);S.over=false;queue=[];showTop();save();render();toast('Partie récupérée !')}catch(e){toast('Code invalide.')}}
 
@@ -81,7 +81,8 @@ function importCode(){const v=(document.getElementById('codein')||{}).value||'';
 function openModal(m){if(!m)return;if(S&&S.quiet){if(S.bank&&S.bank.ceo&&typeof ceoAutoResolve==='function')ceoAutoResolve(m,0);return}queue.push(m);if(queue.length===1)showTop()}
 function showTop(){const md=$('#modal');const m=queue[0];if(m&&!m.title){queue.shift();return showTop()}if(!m){md.classList.add('hidden');md.innerHTML='';return}
  md.classList.remove('hidden');const ch=m.choices||[{l:'OK'}];
- md.innerHTML=`<div class="box"><h2>${m.title}</h2><div class="mtext">${m.text||''}</div><div class="choices">${ch.map((c,i)=>{const d=typeof c.dis==='function'?c.dis():c.dis;const sub=typeof c.sub==='function'?c.sub():c.sub;return `<button ${d?'disabled':''} onclick="choose(${i})">${c.l}${sub?`<small>${sub}</small>`:''}</button>`}).join('')}</div></div>`;
+ const te=/^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\u200d\ufe0f\u20e3]*)\s*/u.exec(m.title),tt=te?m.title.slice(te[0].length):m.title;
+ md.innerHTML=`<div class="box"><div class="sh-head">${m.face||(te?`<span class="badge">${te[1]}</span>`:'')}<h2>${tt}</h2></div><div class="mtext">${m.text||''}</div><div class="choices">${ch.map((c,i)=>{const d=typeof c.dis==='function'?c.dis():c.dis;const sub=typeof c.sub==='function'?c.sub():c.sub;return `<button ${d?'disabled':''} onclick="choose(${i})">${c.l}${sub?`<small>${sub}</small>`:''}</button>`}).join('')}</div></div>`;
  md.querySelector('.box').scrollTop=0}
 function choose(i){const m=queue[0];if(!m)return;const c=(m.choices||[])[i];let res=null;
  try{if(c&&c.f)res=c.f()}catch(e){toast('⚠️ Erreur : '+e.message);console.error(e);queue.shift();render();showTop();return}
