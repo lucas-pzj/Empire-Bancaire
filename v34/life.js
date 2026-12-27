@@ -100,7 +100,7 @@ function sellAsset(i){const x=S.assets[i];if(!x)return;const a=assetDef(x.k),p=x
 
 // ---- Panneau Vie ----
 function pRow(p,extra){const a=p.bornW!=null?ageOf(p.bornW):null;return `<div class="stock" onclick="openPerson('${p.id}')">${faceP(p,44,personKind(p)!=='friend')}<div class="nm"><b>${esc(p.n)}${p.alive===false?' †':''}</b><small>${extra}${a!=null?` · ${a} ans`:''}</small></div><div class="px">❤️ ${Math.round(p.rel)}</div></div>`}
-function viePanel(){let h='';const A=S.addict;
+function viePanel(){let h='';const A=S.addict;if(typeof FAM8!=='undefined')h+=sec('v_fam','👪 La famille',()=>FAM8.html(),true);
  h+=sec('v_act','🏃 Activités',()=>abtn('sport','🏃 Sport','+santé, −stress')+abtn('soiree','🍾 Soirée','+bonheur, rencontres… attention à l’alcool')+abtn('jetset','🥂 Soirée jet-set à Monaco','20 000 € · réseau, rencontres de rêve')+abtn('vacances','🏝️ Vacances','Gros −stress')+abtn('psy','🛋️ Psy','−stress · 300 €'),true);
  h+=sec('v_sante',`🩺 Santé · espérance de vie ≈ ${lifeExp()} ans`,()=>{let t=`<div class="grid2"><div><span>Santé</span><br><b>${Math.round(S.health)}/100</b></div><div><span>Apparence</span><br><b>${Math.round(S.looks)}/100</b></div></div>`;
   const dx=S.conditions.filter(c=>c.dx),hid=S.conditions.some(c=>!c.dx);t+=dx.length?`<p style="margin-top:6px">Maladies : ${dx.map(c=>`<b>${CONDS[c.k].n}</b>`).join(', ')}</p>`:'<p class="muted" style="margin-top:6px">Aucune maladie diagnostiquée.</p>';if(hid)t+='<p class="warn">Tu ne te sens pas très bien ces temps-ci…</p>';
