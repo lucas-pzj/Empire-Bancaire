@@ -12,7 +12,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 let S=null,queue=[],startOrigin='heritier',OPEN={};
 
 // ---- Dates ----
-function T0(){return Date.UTC((S&&S.y0)||2026,0,5)}
+function T0(){return Date.UTC((S&&S.y0)||2026,window.MEGA?MEGA.m0:0,5)}
 function curDate(){return new Date(T0()+(S.week||0)*7*864e5)}
 const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 function dateStr(d){d=d||curDate();return `${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`}

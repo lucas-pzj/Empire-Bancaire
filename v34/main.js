@@ -68,7 +68,7 @@ function simWeek(ctx){const lines=ctx.lines,imp=ctx.imp;
  else if(j){const sw=j.sal/52*(typeof eduSalMult==='function'?eduSalMult():1);S.cash+=sw;S.inc+=sw}
  else if(S.chomage>0){S.cash+=S.chomageAmt;S.inc+=S.chomageAmt;S.chomage--;if(!S.chomage)imp.push('Fin de tes droits au chômage. Il faut retrouver un travail.')}
  const upkeep=S.assets.reduce((s,a)=>s+assetDef(a.k).up,0),kidsCost=S.kids.filter(k=>ageOf(k.bornW)<23).length*1800;
- S.cash-=S.prison>0?0:(2400+upkeep+kidsCost+(S.partner?600:0))/13;
+ S.cash-=S.prison>0?0:((window.MEGA?0:2400)+upkeep+kidsCost+(S.partner&&!window.MEGA?600:0))/13;
  const nws=weeklyNews();nws.big.forEach(t=>imp.push(t));
  marketUpdate(nws).forEach(l=>imp.push(l));portfolioWeek(imp,newQ);
  S.assets.forEach(a=>{const d=assetDef(a.k).dep;a.v*=Math.pow(d==='immo'?(S.market.regime==='krach'?0.97:S.market.regime==='bulle'?1.02:1.006):d,1/13)});
