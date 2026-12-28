@@ -86,6 +86,7 @@ function simWeek(ctx){const lines=ctx.lines,imp=ctx.imp;
  S.heat=clamp(S.heat-(j&&(j.path==='regul'||j.path==='etat')?0.4:0.25));
  if(free()&&j)S.perf=clamp(S.perf+(50-S.perf)*0.004);
  if(newY){S.age++;annual(lines)}
+ {const mq=MONTS.m.tour();if(mq)openModal(mq)}
  runPending();
  if(nws.bce)openModal(bceModal());
  if(S.health<=0){endGame('mort','Ton corps a lâché.');return false}
@@ -116,17 +117,14 @@ function nextMonth(){if(queue.length||S.over)return;trimState();if(typeof grisOn
  else if(Math.random()<(S.bank?0.5:0.55))randomEvent();
  checkLimits();checkAch();save();render()}
 const nextWeek=nextMonth,nextQuarter=nextMonth;
+function promoBan(){const nx=LADDER[S.job],j=JOBS[nx];return {title:'🎉 Promotion',text:`<p>On te propose : <b>${j.t}</b>, ${fmt(j.sal)}/an. Le bureau a une fenêtre. Elle donne sur un autre bureau.</p>`,choices:[{l:'Accepter',f:()=>{setJob(nx);mod({rep:4,happy:10});addLog(`Promotion : ${j.t}.`);return `Tu deviens ${j.t}.`}},{l:'Pas maintenant'}]}}
 function annual(lines){
  lines.push(`🎆 Bonne année ${curDate().getUTCFullYear()} ! Tu as maintenant ${S.age} ans.`);
  if(S.job&&free()){const j=job();let bonus=0;
   if(j.bonus)bonus=j.sal*j.bonus*clamp((S.perf-40)/60,0,1.5);else if(S.perf>65)bonus=j.sal*0.06;
   if(bonus>500){S.cash+=bonus;S.inc+=bonus;lines.push(`💰 Bonus annuel : <b>${fmt(bonus)}</b>`)}
   mod({skill:1});
-  const nx=LADDER[S.job];
-  if(S.perf>=65&&nx&&meetsReq(nx)){setJob(nx);mod({rep:4,happy:10});lines.push(`🎉 <b>Promotion !</b> Tu deviens ${JOBS[nx].t}.`);addLog(`Promotion : ${JOBS[nx].t}.`)}
-  else if(S.perf>=65&&nx)lines.push(`Belle année, mais pour devenir ${JOBS[nx].t} il te manque${reqTxt(nx)}`);
-  else if(S.perf<30){if(Math.random()<0.6){lines.push('📦 Entretien annuel catastrophique : tu es licencié.');fire('Licencié pour performance insuffisante.')}else lines.push('⚠️ Entretien annuel : ton manager te met sous surveillance.')}
-  else if(nx)lines.push(`Entretien annuel : performance ${Math.round(S.perf)}/100. Il faut 65 pour une promotion.`);
+  if(S.perf<30){if(Math.random()<0.6){lines.push('📦 Entretien annuel catastrophique : tu es licencié.');fire('Licencié pour performance insuffisante.')}else lines.push('⚠️ Entretien annuel : ton manager te met sous surveillance.')}
   if(S.job)S.perf=Math.round(50+(S.perf-50)*0.3)}
  eachBank(()=>stockOptions(lines));
  const tax=(Math.max(0,S.inc-11000)*0.25+Math.max(0,S.inc-180000)*0.15)*RESID[S.res].tax;if(tax>100){S.cash-=tax;lines.push(`🧾 Impôt sur le revenu : −${fmt(tax)}`)}S.inc=0;wealthTax(lines);eachBank(()=>govYear(lines));careerCEO(lines)}

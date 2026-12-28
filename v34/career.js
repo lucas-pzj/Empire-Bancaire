@@ -113,7 +113,7 @@ function workPanel(){
  if(!j){h+=`<div class="card"><h3>Sans emploi</h3><p>${S.chomage>0?`Allocation chômage : ${fmt(S.chomageAmt*52/12)}/mois (encore ${Math.ceil(S.chomage/4.33)} mois).`:'Aucun revenu. Il faut retrouver un poste.'}</p></div>`;
   h+=abtn('chercher','🔎 Chercher un emploi','Banque, fonds, régulation, politique…')+abtn('formation','📚 Formation / certification','+compétence · 800 €')+abtn('network','🥂 Networking','+réputation, rencontres, tuyaux');}
  else{const nx=LADDER[S.job];
-  h+=`<div class="card"><h3>${j.t}</h3><p class="muted">${PATHS[j.path]}</p><p>Salaire : <b>${fmt(j.sal)}</b>/an${j.bonus?' · bonus selon perf':''}</p>${nx?`<p class="muted">Prochain échelon : ${JOBS[nx].t} — perf ≥ 65 au 1er janvier${reqTxt(nx)}</p>`:'<p class="muted">Tu es au sommet de cette filière.</p>'}${S.loansBook.length?`<p class="muted">Prêts que tu as accordés en cours : ${S.loansBook.length}</p>`:''}</div>`;
+  h+=`<div class="card"><h3>${j.t}</h3><p class="muted">${PATHS[j.path]}</p><p>Salaire : <b>${fmt(j.sal)}</b>/an${j.bonus?' · bonus selon perf':''}</p>${nx?`<p class="muted">Prochain échelon : ${JOBS[nx].t}${reqTxt(nx)}</p>${MONTS.m.html()}`:'<p class="muted">Tu es au sommet de cette filière.</p>'}${S.loansBook.length?`<p class="muted">Prêts que tu as accordés en cours : ${S.loansBook.length}</p>`:''}</div>`;
   h+=sec('w_job','💼 Missions',()=>{let t=abtn('hard','💪 Bosser dur','+performance, +stress');
    if(j.path==='detail')t+=abtn('dossiers','📂 Traiter un dossier de prêt','Accorder ou refuser un crédit');
    if(['analyste','associate','vp','md','dg'].includes(S.job))t+=abtn('deal','🤝 Négocier un deal','Fusion-acquisition : jackpot ou flop');
